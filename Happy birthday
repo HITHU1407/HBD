@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Birthday Surprise</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:'Poppins',sans-serif;}
+body{overflow:hidden;background:#ffe9f3;}
+.page{position:absolute;top:0;left:0;width:100%;height:100%;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:20px;}
+.hidden{display:none;}
+button{padding:12px 25px;font-size:18px;border:none;border-radius:10px;background:#ff63b1;color:white;cursor:pointer;}
+#cake,#candle{width:200px;display:none;}
+#finalCard,#messageCard{width:90%;max-width:350px;border-radius:15px;padding:20px;background:white;box-shadow:0 0 15px rgba(0,0,0,0.1);}
+.balloon-area{display:flex;gap:20px;margin-top:20px;}
+.balloon{width:70px;height:90px;border-radius:50%;background:radial-gradient(circle,#ff8ac9,#ff4fa3);position:relative;cursor:pointer;}
+.confetti{position:fixed;top:0;left:0;width:100%;height:100%;pointer-events:none;}
+.heart{position:fixed;width:20px;height:20px;background:pink;opacity:0.7;transform:rotate(45deg);animation:float 6s linear infinite;}
+.heart:before,.heart:after{content:"";position:absolute;width:20px;height:20px;background:pink;border-radius:50%;}
+.heart:before{top:-10px;left:0;}
+.heart:after{left:-10px;top:0;}
+@keyframes float{0%{transform:translateY(100vh) rotate(45deg);}100%{transform:translateY(-20vh) rotate(45deg);} }
+</style>
+</head>
+<body>
+
+<canvas id="confettiCanvas" class="confetti"></canvas>
+
+<div id="page1" class="page">
+<h1 id="timer" style="font-size:60px;color:#ff4fa3;">3</h1>
+<p style="margin-top:20px;font-size:22px;color:#333;">Crafting your special moment…</p>
+</div>
+
+<div id="page2" class="page hidden">
+<h2 style="font-size:25px;color:#333;">A cutie was born today, 16 years ago!</h2>
+<p style="margin:15px 0;font-size:20px;color:#555;">Yes, it's YOU. A little surprise awaits…</p>
+<button onclick="openPage(3)">Start the surprise</button>
+</div>
+
+<div id="page3" class="page hidden">
+
+<!-- Your SVG CAKE (unchanged) -->
+<svg id="cake" width="180" height="180" viewBox="0 0 200 200">
+<rect x="30" y="100" width="140" height="60" rx="10" fill="#ffb6c1"/>
+<rect x="50" y="70" width="100" height="40" rx="10" fill="#ffe4e1"/>
+<circle cx="100" cy="60" r="8" fill="#ff69b4"/>
+</svg>
+
+<!-- Your SVG CANDLE (unchanged) -->
+<svg id="candle" width="60" height="160" viewBox="0 0 60 160">
+<rect x="20" y="40" width="20" height="90" fill="#fff0f5" stroke="#ff69b4" stroke-width="2"/>
+<path d="M30 20 C20 35, 40 35, 30 20" fill="#ffa500"/>
+</svg>
+
+<button id="decorateBtn" onclick="decorate()">DECORATE</button>
+<button id="lightBtn" class="hidden" onclick="lightCandle()">Light the candle</button>
+<button id="balloonBtn" class="hidden" onclick="openPage(4)">Pop the balloons</button>
+
+<h1 id="birthdayText" class="hidden" style="color:#ff4fa3;margin-top:20px;">
+HAPPY BIRTHDAY MUGITHA
+</h1>
+</div>
+
+<div id="page4" class="page hidden">
+<div class="balloon-area">
+<div class="balloon" onclick="popBalloon(0)"></div>
+<div class="balloon" onclick="popBalloon(1)"></div>
+<div class="balloon" onclick="popBalloon(2)"></div>
+<div class="balloon" onclick="popBalloon(3)"></div>
+</div>
+<h2 id="balloonMsg" style="margin-top:25px;color:#ff4fa3;font-size:30px;"></h2>
+<button id="msgBtn" class="hidden" onclick="openPage(5)">Open the message</button>
+</div>
+
+<div id="page5" class="page hidden">
+<div id="finalCard">
+<h2>HAPPY BIRTHDAY MUGITHA</h2>
+<p style="font-size:18px;color:#555;">Tap to open</p>
+</div>
+
+<div id="messageCard" class="hidden">
+<p style="font-size:18px;color:#444;line-height:1.6;">
+HAPPY BIRTHDAY MUGITHA! I hope you feel happy on seeing this. I thought 
+of making your birthday special and so I did this for you. I like the 
+way you smile, the way you help others, the way you study, the way you 
+care on others, your attitude and being the good person in life. That's 
+the reason for which I fell in love with you. Be like this forever and 
+don't change your character for anyone. Thanks for being a part in my 
+life 🤍. You deserve all the happiness, love and smile in this world 
+always. I wish your day fills with lots of laughter, surprises and 
+moments that make your heart happy. Thanks for your time on this - 
+BY SATHISH.
+</p>
+
+<button onclick="openPage(6)" style="margin-top:20px;">Next</button>
+</div>
+</div>
+
+<div id="page6" class="page hidden">
+    <h2>One last thing…</h2>
+
+    <!-- ❤️ BEAUTIFUL ALWAYS-LOADING SVG GIFT BOX ❤️ -->
+    <div style="width:180px;margin:20px auto;">
+        <svg width="100%" height="100%" viewBox="0 0 200 200">
+            <!-- Box Base -->
+            <rect x="25" y="70" width="150" height="110" rx="12" fill="#ffb3d9"/>
+            <rect x="25" y="70" width="150" height="110" rx="12" 
+                  fill="rgba(255,255,255,0.18)"/>
+
+            <!-- Lid -->
+            <rect x="15" y="50" width="170" height="40" rx="10" fill="#ff8fcf"/>
+            <rect x="15" y="50" width="170" height="40" rx="10" 
+                  fill="rgba(255,255,255,0.25)"/>
+
+            <!-- Ribbon Vertical -->
+            <rect x="92" y="50" width="16" height="130" fill="#ff66b3"/>
+
+            <!-- Ribbon Horizontal -->
+            <rect x="15" y="95" width="170" height="16" fill="#ff66b3"/>
+
+            <!-- Bow Left -->
+            <path d="M100 50 C60 0, 40 40, 90 70 Z" fill="#ff66b3"/>
+            <!-- Bow Right -->
+            <path d="M100 50 C140 0, 160 40, 110 70 Z" fill="#ff66b3"/>
+        </svg>
+    </div>
+
+    <button onclick="openPage(7)">Open the box</button>
+</div>
+
+<div id="page7" class="page hidden">
+<h2 style="margin-bottom:20px;">A last thing for you</h2>
+<p style="font-size:20px;color:#444;">Once again, HAPPY BIRTHDAY WITH LOTS OF LOVE ❤️ Hope you loved the surprise.</p>
+<button onclick="location.reload()" style="margin-top:25px;">Reply</button>
+</div>
+
+<script>
+let pages=[1,2,3,4,5,6,7];
+let words=["I","LOVE","YOU","MUGITHA"];
+let balloonIndex=0;
+
+function openPage(n){
+pages.forEach(p=>document.getElementById("page"+p).classList.add("hidden"));
+document.getElementById("page"+n).classList.remove("hidden");
+}
+
+setTimeout(()=>{document.getElementById("timer").innerText="2";},1000);
+setTimeout(()=>{document.getElementById("timer").innerText="1";},2000);
+setTimeout(()=>{openPage(2);},3000);
+
+function decorate(){
+document.getElementById("cake").style.display="block";
+document.getElementById("decorateBtn").classList.add("hidden");
+setTimeout(()=>{document.getElementById("lightBtn").classList.remove("hidden");},800);
+}
+
+function lightCandle(){
+document.getElementById("candle").style.display="block";
+document.getElementById("birthdayText").classList.remove("hidden");
+document.getElementById("lightBtn").classList.add("hidden");
+document.getElementById("balloonBtn").classList.remove("hidden");
+launchConfetti(); launchConfetti();
+}
+
+function popBalloon(i){
+launchConfetti();
+document.getElementsByClassName("balloon")[i].style.visibility="hidden";
+document.getElementById("balloonMsg").innerText=words[balloonIndex];
+balloonIndex++;
+if(balloonIndex===4){document.getElementById("msgBtn").classList.remove("hidden");}
+}
+
+document.getElementById("finalCard").onclick=()=>{
+document.getElementById("finalCard").classList.add("hidden");
+document.getElementById("messageCard").classList.remove("hidden");
+};
+
+function launchConfetti(){
+const canvas=document.getElementById('confettiCanvas');
+const ctx=canvas.getContext('2d');
+canvas.width=window.innerWidth;
+canvas.height=window.innerHeight;
+let pieces=[];
+for(let i=0;i<80;i++){
+pieces.push({x:Math.random()*canvas.width,y:Math.random()*canvas.height,size:5+Math.random()*5,speed:1+Math.random()*3});
+}
+function update(){
+ctx.clearRect(0,0,canvas.width,canvas.height);
+pieces.forEach(p=>{
+ctx.fillStyle=`hsl(${Math.random()*360},100%,70%)`;
+ctx.fillRect(p.x,p.y,p.size,p.size);
+p.y+=p.speed;
+if(p.y>canvas.height)p.y=-10;
+});
+requestAnimationFrame(update);
+}
+update();
+}
+
+setInterval(()=>{
+let h=document.createElement('div');
+h.className='heart';
+h.style.left=Math.random()*100+'%';
+h.style.background=`hsl(${Math.random()*40+330},80%,80%)`;
+document.body.appendChild(h);
+setTimeout(()=>h.remove(),6000);
+},500);
+</script>
+
+</body>
+</html>
